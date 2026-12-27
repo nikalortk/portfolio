@@ -1,0 +1,149 @@
+/* Licences for the fonts: assets/fonts */
+@font-face {
+  font-family: Archivo;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(assets/fonts/archivo.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Georgian";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/noto-sans-georgian.woff2) format("woff2");
+  unicode-range: U+10D0-10FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  src: url(assets/fonts/geist-mono.woff2) format("woff2");
+}
+
+:root {
+  --page: #fff;
+  --ink: #0d0e10;
+  --text: #54575c;
+  --line: #0d0e1033;
+  --pill: #0d0e100d;
+  --dot: #b4b8bf;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0a0a0b;
+  --ink: #fff;
+  --text: #b0b3b8;
+  --line: #ffffff40;
+  --pill: #ffffff14;
+  --dot: #55585e;
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --page: #0a0a0b;
+    --ink: #fff;
+    --text: #b0b3b8;
+    --line: #ffffff40;
+    --pill: #ffffff14;
+    --dot: #55585e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 88px 28px 64px;
+  color: var(--text);
+  font: 420 1.0625rem/1.85 Archivo, "Noto Sans Georgian", system-ui, sans-serif;
+}
+#dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+main { width: 100%; max-width: 40rem; margin-inline: auto; }
+main > * { animation: arrive .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+main > .name { animation-delay: .07s; }
+main > p:nth-of-type(1), main > p:nth-of-type(2) { animation-delay: .14s; }
+main > p:nth-of-type(3), main > p:nth-of-type(4) { animation-delay: .21s; }
+main > p:nth-of-type(5), main > p:nth-of-type(6) { animation-delay: .28s; }
+main > p:nth-of-type(7), main > p:nth-of-type(8) { animation-delay: .35s; }
+main > p:nth-of-type(9), main > p:nth-of-type(10) { animation-delay: .42s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+
+.name { margin: 0 0 6px; }
+@media (max-width: 960px) { .name { margin-top: 98px; } }   /* room for the signs, see dots.js */
+.code { display: block; height: 1.6rem; color: color-mix(in srgb, var(--c, var(--text)) 76%, var(--ink)); font: 450 .9375rem/1.6rem "Geist Mono", monospace; white-space: pre; }
+h1 { margin: 0; color: var(--ink); font-size: min(3rem, (100vw - 56px) / 9.4); font-weight: 650; letter-spacing: -.032em; line-height: 1.15; white-space: nowrap; }
+p { margin: 0 0 1.35em; }
+p:nth-last-of-type(-n+2) { margin: 0; }
+
+/* English and Georgian */
+:root:not([lang="ka"]) main [lang="ka"], :root[lang="ka"] main [lang="en"] { display: none; }
+h1 [lang="ka"] { font-size: min(2.4rem, (100vw - 56px) / 14); letter-spacing: -.02em; }
+p[lang="ka"] { font-size: 1rem; line-height: 1.97; }
+b { color: var(--ink); font-weight: 500; }
+
+/* Languages */
+p button {
+  position: relative;
+  display: inline-block;
+  height: 28px;
+  margin: 0 1px;
+  padding: 0 9px 0 30px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--pill);
+  color: var(--ink);
+  font: 500 1rem/28px Archivo, "Noto Sans Georgian", system-ui, sans-serif;
+  font-stretch: 88%;
+  cursor: pointer;
+  transition: background .25s;
+}
+p button i {
+  position: absolute;
+  left: 5px;
+  top: 4.5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--c);
+  color: var(--on, #fff);
+  font: 800 .625rem/1 Archivo, sans-serif;
+  font-stretch: 75%;
+  transition: transform .4s cubic-bezier(.3, 1.9, .5, 1);
+}
+p button.on { background: color-mix(in srgb, var(--c) 20%, var(--page)); }
+p button.on i { transform: scale(1.12) rotate(-7deg); }
+
+/* The underline of a link is an svg string, see main.js. Without scripts it is an ordinary underline. */
+a { position: relative; padding-block: 4px; color: var(--ink); font-weight: 500; text-decoration: underline var(--line) 1px; text-underline-offset: .32em; white-space: nowrap; }
+a > svg:not(.string) { vertical-align: -.14em; margin-inline: 1px; }
+a:has(.string) { text-decoration: none; }
+.string { position: absolute; left: 0; bottom: -10px; width: 100%; height: 28px; overflow: visible; pointer-events: none; }
+.string path { fill: none; stroke: var(--line); stroke-width: 1.2; transition: stroke .3s; }
+a:hover .string path { stroke: var(--ink); }
+
+#theme, #language { position: fixed; top: 24px; right: 24px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: color .2s; }
+#language { right: 68px; font: 600 .9375rem/1 Archivo, "Noto Sans Georgian", system-ui, sans-serif; }
+#theme[hidden], #language[hidden] { display: none; }
+#theme:hover, #language:hover { color: var(--ink); }
+.disc { transition: r .4s; }
+#bite circle, .rays { transition: transform .4s, opacity .3s; transform-origin: 12px 12px; }
+.dark .disc { r: 8.4px; }
+.dark #bite circle { transform: translate(-7px, 4px); }
+.dark .rays { opacity: 0; transform: rotate(45deg) scale(.6); }
+
+::selection { background: var(--ink); color: var(--page); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 7px; }
+
+/* The other theme opens in a circle from the switch. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

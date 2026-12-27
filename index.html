@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikoloz Lortkipanidze</title>
+  <meta name="description" content="Nikoloz Lortkipanidze is a Grade 12 student and developer in Tbilisi, Georgia. TypeScript, C#, JavaScript, Go, SQL, HTML and CSS. English C1.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nikoloz Lortkipanidze">
+  <meta property="og:description" content="Student and developer in Tbilisi. TypeScript, C#, JavaScript, Go, SQL, HTML and CSS. English C1.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try { const t = localStorage.theme; if (t) document.documentElement.dataset.theme = t; if (localStorage.language === 'ka') document.documentElement.lang = 'ka' } catch {}</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dots.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <canvas id="dots" aria-hidden="true"></canvas>
+
+  <button type="button" id="language" hidden></button>
+  <button type="button" id="theme" aria-label="Switch between light and dark" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <mask id="bite"><rect width="24" height="24" fill="#fff"/><circle cx="25" cy="3" r="8" fill="#000"/></mask>
+      <circle class="disc" cx="12" cy="12" r="4.6" fill="currentColor" mask="url(#bite)"/>
+      <path class="rays" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Every text is here twice, in English and in Georgian. styles.css hides the one that is not chosen. -->
+  <main>
+    <div class="name">
+      <span class="code" aria-hidden="true"></span>
+      <h1><span lang="en">Nikoloz Lortkipanidze</span><span lang="ka">ნიკოლოზ ლორთქიფანიძე</span></h1>
+      <span class="code" aria-hidden="true"></span>
+    </div>
+
+    <p lang="en">Hey! I’m a Grade 12 student and developer in Tbilisi, Georgia.</p>
+    <p lang="ka">გამარჯობა, მე ვარ მე-12 კლასის მოსწავლე და დეველოპერი თბილისიდან.</p>
+
+    <p lang="en">
+      I studied programming at <b>STEP IT Academy</b> and built apps for <b>Hunnewell Cement</b>:
+      truck waybills, concrete pump records, customer ratings by QR code and a plant safety game.
+    </p>
+    <p lang="ka">
+      პროგრამირება <b>STEP IT აკადემიაში</b> ვისწავლე და <b>ჰანიველ ცემენტისთვის</b> შევქმენი აპლიკაციები:
+      ზედნადებების სისტემა, ბეტონის ტუმბოების აღრიცხვა, მომსახურების შეფასება QR კოდით და ქარხნის უსაფრთხოების თამაში.
+    </p>
+
+    <!--
+      A language is one button: --c is its colour, data-marks the two signs the dots form,
+      data-open and data-close the code that goes round the name.
+    -->
+    <p lang="en">
+      I write
+      <button type="button" style="--c:#2f7cd6" data-marks="TS" data-open='const me: string = "' data-close='";'><i aria-hidden="true">TS</i>TypeScript</button>
+      <button type="button" style="--c:#9a4bd1" data-marks="C#" data-open='Console.WriteLine("' data-close='");'><i aria-hidden="true">C#</i>C#</button>
+      <button type="button" style="--c:#e3ae00;--on:#1c1600" data-marks="JS" data-open='console.log("' data-close='")'><i aria-hidden="true">JS</i>JavaScript</button>
+      <button type="button" style="--c:#00a3cc" data-marks="Go" data-open='fmt.Println("' data-close='")'><i aria-hidden="true">Go</i>Go</button>
+      <button type="button" style="--c:#0e9f6e" data-marks="()" data-open="SELECT '" data-close="';"><i aria-hidden="true">SQL</i>SQL</button>
+      <button type="button" style="--c:#e8562a" data-marks="&lt;&gt;" data-open="&lt;h1&gt;" data-close="&lt;/h1&gt;"><i aria-hidden="true">&lt;&gt;</i>HTML</button>
+      <button type="button" style="--c:#4f6df5" data-marks="{}" data-open='h1::after { content: "' data-close='" }'><i aria-hidden="true">{ }</i>CSS</button>
+      and build with <b>React</b>, <b>Angular</b>, <b>Node.js</b>, <b>ASP.NET Core</b> and <b>Unity</b>.
+    </p>
+    <p lang="ka">
+      ვმუშაობ შემდეგ ენებზე:
+      <button type="button" style="--c:#2f7cd6" data-marks="TS" data-open='const me: string = "' data-close='";'><i aria-hidden="true">TS</i>TypeScript</button>
+      <button type="button" style="--c:#9a4bd1" data-marks="C#" data-open='Console.WriteLine("' data-close='");'><i aria-hidden="true">C#</i>C#</button>
+      <button type="button" style="--c:#e3ae00;--on:#1c1600" data-marks="JS" data-open='console.log("' data-close='")'><i aria-hidden="true">JS</i>JavaScript</button>
+      <button type="button" style="--c:#00a3cc" data-marks="Go" data-open='fmt.Println("' data-close='")'><i aria-hidden="true">Go</i>Go</button>
+      <button type="button" style="--c:#0e9f6e" data-marks="()" data-open="SELECT '" data-close="';"><i aria-hidden="true">SQL</i>SQL</button>
+      <button type="button" style="--c:#e8562a" data-marks="&lt;&gt;" data-open="&lt;h1&gt;" data-close="&lt;/h1&gt;"><i aria-hidden="true">&lt;&gt;</i>HTML</button>
+      <button type="button" style="--c:#4f6df5" data-marks="{}" data-open='h1::after { content: "' data-close='" }'><i aria-hidden="true">{ }</i>CSS</button>
+      და ვიყენებ: <b>React</b>, <b>Angular</b>, <b>Node.js</b>, <b>ASP.NET Core</b> და <b>Unity</b>.
+    </p>
+
+    <p lang="en">
+      I speak <button type="button" style="--c:#e0457b" data-marks="“”" data-open="" data-close=""><i aria-hidden="true">EN</i>English</button>
+      at C1 level (IELTS 7.5). I’m also certified in HTML and CSS by Certiport, with 929 points out of 1000.
+    </p>
+    <p lang="ka">
+      ვიცი <button type="button" style="--c:#e0457b" data-marks="“”" data-open="" data-close=""><i aria-hidden="true">EN</i>ინგლისური</button>
+      C1 დონეზე (IELTS 7.5). ასევე მაქვს Certiport-ის სერტიფიკატი HTML-სა და CSS-ში: 929 ქულა 1000-დან.
+    </p>
+
+    <p lang="en">
+      I’m <b>open to work</b>. Find me on
+      <a href="https://github.com/nikolozlortkipa"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg> GitHub</a> and
+      <a href="https://www.linkedin.com/in/nikoloz-lortkipanidze-2b4263329/"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m1.2 6.2v6.6h2V6.2zM4.2 3A1.2 1.2 0 1 0 4.2 5.4 1.2 1.2 0 0 0 4.2 3m2.6 3.2v6.6h2V9.3c0-1 .5-1.5 1.3-1.5s1.1.6 1.1 1.5v3.5h2V8.9c0-1.9-1-2.9-2.5-2.9-.9 0-1.5.4-1.9 1v-.8z"/></svg> LinkedIn</a>,
+      or write to <a href="mailto:nikoloz@lortkipa.com">nikoloz@lortkipa.com</a>.
+    </p>
+    <p lang="ka">
+      ღია ვარ <b>სამუშაო შემოთავაზებებისთვის</b>. მიპოვეთ
+      <a href="https://github.com/nikolozlortkipa"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg> GitHub</a>-ზე და
+      <a href="https://www.linkedin.com/in/nikoloz-lortkipanidze-2b4263329/"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m1.2 6.2v6.6h2V6.2zM4.2 3A1.2 1.2 0 1 0 4.2 5.4 1.2 1.2 0 0 0 4.2 3m2.6 3.2v6.6h2V9.3c0-1 .5-1.5 1.3-1.5s1.1.6 1.1 1.5v3.5h2V8.9c0-1.9-1-2.9-2.5-2.9-.9 0-1.5.4-1.9 1v-.8z"/></svg> LinkedIn</a>-ზე ან მომწერეთ: <a href="mailto:nikoloz@lortkipa.com">nikoloz@lortkipa.com</a>
+    </p>
+  </main>
+</body>
+</html>
