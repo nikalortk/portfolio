@@ -1,7 +1,8 @@
 /*
   The dots behind the page. At rest a slow weather of sizes drifts through them. They make room for
   the mouse, a click sends a ring through them, and dots.show('<>', colour, from) turns them into two
-  large signs: one on each side of the text or, on a narrow screen, both above the name.
+  large signs: one on each side of the text or, on a narrow screen, both behind it, in the part of the
+  page that is on the screen.
 */
 const dots = (() => {
   const canvas = document.getElementById('dots'), gl = canvas.getContext('webgl', { alpha: true, antialias: false })
@@ -34,7 +35,7 @@ const dots = (() => {
       p += out_ / (length(out_) + 6.) * wave * 12.;
 
       float shown = smoothstep(0., .5, birth - distance(place, size * vec2(.5, .42)) / 1100.);
-      strength = shown * (.3 + .6 * weather * weather + near * .8 + wave + sign) * (1. - quiet * .72);
+      strength = shown * (.3 + .6 * weather * weather + near * .8 + wave + sign) * (1. - quiet * .72) + shown * sign * quiet * .08;
       float d = shown * (1.6 + 1.1 * weather + near * 1.6 + wave * 2.6 + sign * gap * .3 * (1. - quiet * .5));
       edge = 1.2 / max(d * ratio, 1.2);
       gl_PointSize = d * ratio + 1.;
@@ -99,16 +100,16 @@ const dots = (() => {
     const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), cover = new Float32Array(count)
     if (!signs) return cover
     c.width = cols; c.height = rows
-    // Where the signs go, in pixels: into the margins if they are wide enough, otherwise above the name.
-    const main = spot('main'), name = spot('.name'), wide = main.left > 160
-    const room = wide ? Math.min(main.left, 620) : Math.min((main.right - main.left) / 2, 150)
-    const starts = wide ? [main.left - room, main.right] : [main.left, main.left + room]
-    const middle = wide ? (main.top + main.bottom) / 2 : name.top - 52, tall = wide ? Math.min(H * .6, 620) : 92
+    // Where the signs go, in pixels: into the margins if they are wide enough, otherwise behind the text, in the middle of the screen.
+    const main = spot('main'), wide = main.left > 160
+    const room = wide ? Math.min(main.left, 620) : Math.min(W / 2 - 12, 280)
+    const starts = wide ? [main.left - room, main.right] : [W / 2 - room, W / 2]
+    const middle = wide ? (main.top + main.bottom) / 2 : scrollY + innerHeight / 2, tall = wide ? Math.min(H * .6, 620) : innerHeight * .6
     // Both signs share one size and one baseline, so that they read as a pair.
     g.textAlign = 'center'; g.font = '800 100px Archivo'
     const sizes = [...signs].map(sign => g.measureText(sign)), most = f => Math.max(...sizes.map(f))
     const up = most(m => m.actualBoundingBoxAscent), down = most(m => m.actualBoundingBoxDescent), across = most(m => m.actualBoundingBoxLeft + m.actualBoundingBoxRight)
-    const k = Math.min(room * .74 / across, tall / (up + down)) / gap
+    const k = Math.min(room * (wide ? .74 : .88) / across, tall / (up + down)) / gap
     g.font = `800 ${100 * k}px Archivo`
     ;[...signs].forEach((sign, i) => g.fillText(sign,
       (starts[i] + room / 2 - left) / gap + .5 + (sizes[i].actualBoundingBoxLeft - sizes[i].actualBoundingBoxRight) / 2 * k,
