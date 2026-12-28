@@ -111,14 +111,10 @@ p :is(button, .pill) i {
   place-items: center;
   width: 19px;
   height: 19px;
-  border-radius: 5px;
-  background: var(--c);
-  color: var(--on, #fff);
-  font: 800 .625rem/1 Archivo, sans-serif;
-  font-stretch: 75%;
   transition: transform .4s cubic-bezier(.3, 1.9, .5, 1);
 }
-.pill i { --c: #000; }   /* the T3 Code logo is white on black in both themes */
+p button i img { display: block; }
+p .pill i { border-radius: 5px; background: #000; color: #fff; }   /* the T3 Code logo is white on black in both themes */
 p :is(button, .pill).on { background: color-mix(in srgb, var(--c) 20%, var(--page)); }
 p :is(button, .pill).on i { transform: scale(1.12) rotate(-7deg); }
 
