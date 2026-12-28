@@ -72,6 +72,7 @@ main > p:nth-of-type(3), main > p:nth-of-type(4) { animation-delay: .21s; }
 main > p:nth-of-type(5), main > p:nth-of-type(6) { animation-delay: .28s; }
 main > p:nth-of-type(7), main > p:nth-of-type(8) { animation-delay: .35s; }
 main > p:nth-of-type(9), main > p:nth-of-type(10) { animation-delay: .42s; }
+main > p:nth-of-type(11), main > p:nth-of-type(12) { animation-delay: .49s; }
 @keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
 
 .name { margin: 0 0 6px; }
