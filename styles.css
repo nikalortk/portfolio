@@ -72,6 +72,7 @@ main > p:nth-of-type(3), main > p:nth-of-type(4) { animation-delay: .21s; }
 main > p:nth-of-type(5), main > p:nth-of-type(6) { animation-delay: .28s; }
 main > p:nth-of-type(7), main > p:nth-of-type(8) { animation-delay: .35s; }
 main > p:nth-of-type(9), main > p:nth-of-type(10) { animation-delay: .42s; }
+main > p:nth-of-type(11), main > p:nth-of-type(12) { animation-delay: .49s; }
 @keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
 
 .name { margin: 0 0 6px; }
@@ -85,6 +86,7 @@ p:nth-last-of-type(-n+2) { margin: 0; }
 h1 [lang="ka"] { font-size: min(2.4rem, (100vw - 56px) / 14); letter-spacing: -.02em; }
 p[lang="ka"] { font-size: 1rem; line-height: 1.97; }
 b { color: var(--ink); font-weight: 500; }
+.whole { white-space: nowrap; }   /* a name and its Georgian ending */
 
 /* Languages, and the project that is a link in the same shape */
 p :is(button, .pill) {
