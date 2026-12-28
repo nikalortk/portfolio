@@ -50,7 +50,7 @@ if (!calm) {
 
 // ---------------------------------------------------------------- links: the underline is a string
 
-for (const link of document.querySelectorAll('a')) {
+for (const link of document.querySelectorAll('a:not(.pill)')) {
   link.insertAdjacentHTML('beforeend', '<svg class="string" aria-hidden="true"><path/></svg>')
   const path = link.querySelector('.string path'), rest = () => path.setAttribute('d', `M0 14H${link.offsetWidth}`)
   rest(); document.fonts.ready.then(rest); addEventListener('resize', rest); addEventListener('languagechosen', rest)

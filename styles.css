@@ -86,8 +86,8 @@ h1 [lang="ka"] { font-size: min(2.4rem, (100vw - 56px) / 14); letter-spacing: -.
 p[lang="ka"] { font-size: 1rem; line-height: 1.97; }
 b { color: var(--ink); font-weight: 500; }
 
-/* Languages */
-p button {
+/* Languages, and the project that is a link in the same shape */
+p :is(button, .pill) {
   position: relative;
   display: inline-block;
   height: 28px;
@@ -99,10 +99,11 @@ p button {
   color: var(--ink);
   font: 500 1rem/28px Archivo, "Noto Sans Georgian", system-ui, sans-serif;
   font-stretch: 88%;
+  text-decoration: none;
   cursor: pointer;
   transition: background .25s;
 }
-p button i {
+p :is(button, .pill) i {
   position: absolute;
   left: 5px;
   top: 4.5px;
@@ -117,8 +118,8 @@ p button i {
   font-stretch: 75%;
   transition: transform .4s cubic-bezier(.3, 1.9, .5, 1);
 }
-p button.on { background: color-mix(in srgb, var(--c) 20%, var(--page)); }
-p button.on i { transform: scale(1.12) rotate(-7deg); }
+p :is(button, .pill).on { background: color-mix(in srgb, var(--c) 20%, var(--page)); }
+p :is(button, .pill).on i { transform: scale(1.12) rotate(-7deg); }
 
 /* The underline of a link is an svg string, see main.js. Without scripts it is an ordinary underline. */
 a { position: relative; padding-block: 4px; color: var(--ink); font-weight: 500; text-decoration: underline var(--line) 1px; text-underline-offset: .32em; white-space: nowrap; }
