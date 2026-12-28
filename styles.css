@@ -85,6 +85,7 @@ p:nth-last-of-type(-n+2) { margin: 0; }
 h1 [lang="ka"] { font-size: min(2.4rem, (100vw - 56px) / 14); letter-spacing: -.02em; }
 p[lang="ka"] { font-size: 1rem; line-height: 1.97; }
 b { color: var(--ink); font-weight: 500; }
+.whole { white-space: nowrap; }   /* a name and its Georgian ending */
 
 /* Languages, and the project that is a link in the same shape */
 p :is(button, .pill) {
